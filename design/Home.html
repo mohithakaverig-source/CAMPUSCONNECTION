@@ -1,0 +1,479 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect – Smart Lost &amp; Found Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a4fe3d20095364c5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-highlight': '#38BDF8',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0F294A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E3A5F',
+        'light-on-primary-container': '#D5E3FF',
+        'light-secondary': '#0369A1',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#0C4A6E',
+        'light-tertiary': '#0284C7',
+        'light-on-tertiary': '#131313',
+        'light-tertiary-container': '#F0F9FF',
+        'light-on-tertiary-container': '#075985',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E0F2FE',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F294A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#93CCFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../home/Home.html" class="flex items-center gap-gutter-sm shrink-0">
+        <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary inline-flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]">travel_explore</span>
+        </span>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary leading-none">CampusConnect</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Smart Lost &amp; Found</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-1 p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+        <a href="../home/Home.html" class="px-4 py-1.5 rounded-full bg-light-surface-container-lowest text-light-primary shadow-sm font-label text-label-md">Home</a>
+        <a href="../search-items/SearchItems.html" class="px-4 py-1.5 rounded-full font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Search Items</a>
+        <a href="../report-lost/ReportLost.html" class="px-4 py-1.5 rounded-full font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Report Lost</a>
+        <a href="../report-found/ReportFound.html" class="px-4 py-1.5 rounded-full font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Report Found</a>
+        <a href="#how-it-works" class="px-4 py-1.5 rounded-full font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">How It Works</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-gutter-sm shrink-0">
+        <a href="../login-signup/LoginAndSignup.html" class="px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">Sign In</a>
+        <a href="../student-dashboard/StudentDashboard.html" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md shadow-sm hover:bg-light-primary-container transition-colors duration-state-change">Student Portal</a>
+      </div>
+
+      <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation menu" class="md:hidden w-10 h-10 rounded-full border border-light-outline-variant inline-flex items-center justify-center text-light-primary">
+        <span class="material-symbols-outlined text-[22px]">menu</span>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+      <a href="../home/Home.html" class="px-3 py-2 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Home</a>
+      <a href="../search-items/SearchItems.html" class="px-3 py-2 rounded-md text-light-on-surface-variant font-label text-label-md">Search Items</a>
+      <a href="../report-lost/ReportLost.html" class="px-3 py-2 rounded-md text-light-on-surface-variant font-label text-label-md">Report Lost</a>
+      <a href="../report-found/ReportFound.html" class="px-3 py-2 rounded-md text-light-on-surface-variant font-label text-label-md">Report Found</a>
+      <a href="../student-dashboard/StudentDashboard.html" class="px-3 py-2 rounded-md text-light-on-surface-variant font-label text-label-md">Student Dashboard</a>
+      <div class="grid grid-cols-2 gap-gutter-sm pt-2 border-t border-light-surface-container">
+        <a href="../login-signup/LoginAndSignup.html" class="px-4 py-2.5 rounded-full border border-light-outline-variant text-light-primary text-center font-label text-label-md">Sign In</a>
+        <a href="../student-dashboard/StudentDashboard.html" class="px-4 py-2.5 rounded-full bg-light-primary text-light-on-primary text-center font-label text-label-md">Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container w-fit border border-light-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-light-secondary"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Official University Lost &amp; Found Network</span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-primary text-balance">
+            Lost Something? Let&#39;s Find It Together.
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            Report missing belongings, log found items on campus, and verify ownership safely with your university ID. Built to reunite students with laptops, keys, IDs, and everyday essentials.
+          </p>
+
+          <!-- Smart Hero Search Bar -->
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <form action="../search-items/SearchItems.html" class="flex flex-col sm:flex-row gap-gutter-sm p-1.5 rounded-xl sm:rounded-full bg-light-surface border border-light-outline-variant shadow-sm focus-within:border-light-secondary focus-within:ring-2 focus-within:ring-light-secondary-container">
+              <div class="relative flex-1 flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-light-secondary absolute left-4 pointer-events-none">search</span>
+                <input type="search" placeholder="Search MacBook, Hydro Flask, Science Library..." aria-label="Search lost and found items" class="w-full pl-11 pr-4 py-2.5 bg-transparent border-0 text-body-md text-light-on-surface placeholder:text-light-outline focus:ring-0 focus:outline-none">
+              </div>
+              <button type="submit" class="px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer shrink-0">
+                Search Items
+              </button>
+            </form>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm px-1">
+              <span class="font-label text-label-sm text-light-outline">Popular:</span>
+              <a href="../search-items/SearchItems.html" class="px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change">MacBook Air</a>
+              <a href="../search-items/SearchItems.html" class="px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change">Hydro Flask</a>
+              <a href="../search-items/SearchItems.html" class="px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change">Dorm Keys</a>
+              <a href="../search-items/SearchItems.html" class="px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change">AirPods Pro</a>
+            </div>
+          </div>
+
+          <!-- Primary Action Buttons -->
+          <div class="flex flex-wrap items-center gap-gutter-md pt-1">
+            <!-- COMPONENT: button-with-icon -->
+            <a href="../report-lost/ReportLost.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">report</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Report Lost</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="../report-found/ReportFound.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-secondary text-light-on-secondary shadow-sm hover:bg-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Report Found</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-md shadow-md flex flex-col gap-gutter-md">
+            <div class="relative">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWQQIOlPREsyuBJLJ_Ir5iA-jX44MtUKkM3Q6o_xrvZ-JF42W06eXpepu_6nyvqzuK1A8rR_MtT7iFpZWt6ncR6Yw1tFc4esw_hpa5WTjJXh0voKhtKY57eGZhRisY0Ivt9vvqi2McdVkypmwE0YQqbgLSjLQkhtCG14wyRDuZhiglBsw5daTFhA6oNzOiJdSnpRjNFxqmvJ7dcBDvOid1tykEuN7maJOvFH73vNEut8TsZP0A8e3p87tQAvc" alt="Student checking CampusConnect on campus quad" class="w-full h-72 sm:h-80 object-cover rounded-lg" data-stitch-original-src="99e9958016805bbb===../../images/hero_campus_student.jpg">
+              <div class="absolute bottom-3 left-3 right-3 bg-light-surface-container-lowest/95 border border-light-outline-variant rounded-lg p-3 shadow-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-8 h-8 rounded-full bg-success-container text-on-success-container inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[18px]">check_circle</span>
+                  </span>
+                  <div>
+                    <p class="font-label text-label-md text-light-primary">Silver MacBook Air Matched</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Science Library · 14 mins ago</p>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-light-secondary shrink-0">CC-4092</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <div class="bg-light-surface-container-lowest rounded-md p-3 border border-light-outline-variant">
+                <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary tabular-nums">94%</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Recovery rate</p>
+              </div>
+              <div class="bg-light-surface-container-lowest rounded-md p-3 border border-light-outline-variant">
+                <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-secondary tabular-nums">1,284</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Items returned</p>
+              </div>
+              <div class="bg-light-surface-container-lowest rounded-md p-3 border border-light-outline-variant">
+                <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary tabular-nums">&lt; 4 hrs</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Avg. match</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin py-section">
+      <div class="flex flex-col gap-gutter-sm max-w-2xl mb-gutter-xl">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">How It Works</span>
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">From lost to found in three clear steps</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Every report is verified with campus credentials and routed to the nearest campus desk or finder.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full">
+          <div class="flex items-center justify-between">
+            <div class="w-11 h-11 rounded-full bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">edit_note</span>
+            </div>
+            <span class="font-label text-label-sm text-light-outline">STEP 01</span>
+          </div>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">Submit a Report</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Log a missing belonging or a found item with the campus building, time, and an optional photo in under a minute.</p>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full">
+          <div class="flex items-center justify-between">
+            <div class="w-11 h-11 rounded-full bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">manage_search</span>
+            </div>
+            <span class="font-label text-label-sm text-light-outline">STEP 02</span>
+          </div>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">Smart Campus Matching</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">CampusConnect automatically surfaces matching items by category, building, and timestamp and alerts both students.</p>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full">
+          <div class="flex items-center justify-between">
+            <div class="w-11 h-11 rounded-full bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">verified_user</span>
+            </div>
+            <span class="font-label text-label-sm text-light-outline">STEP 03</span>
+          </div>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">Verify &amp; Reclaim</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Submit a quick claim request with a distinguishing detail and pick up your item at the Student Union or Library desk.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Recently Reported Items Preview -->
+    <section class="bg-light-surface-container-low border-y border-light-outline-variant py-section">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Live Campus Feed</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Recent items</h2>
+          </div>
+          <a href="../search-items/SearchItems.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-secondary hover:text-light-primary transition-colors duration-state-change">
+            <span>Browse all items</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXnZX6mpm5vsBZpOxA-of0C3_Osp3yG07XZE0Seb6zWmRycli_Bo_ilC7jZVtWymupsfvjjR2kfvdh_5AuqR54nDYEkoZsDx__JHvB0Mpqi5J6_y0NyIyvhsikMtJtBaD6sZ72vjjF3KHbomLde_H5aZ4I7Fsl_QpJsTm9uU6PZPuXRziyl7BL76qki69aTPYPN58tRx0LL738DS1HcmG1idPsvNcZyyKXzWmDVBzs-FlMcUY" alt="Silver MacBook Air 13 inch on library desk" class="w-full h-44 object-cover rounded-md" data-stitch-original-src="500ac04ae9335a1c===../../images/item_macbook.jpg">
+                <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shadow-sm">Found</span>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-secondary">Electronics &amp; Laptops</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Silver MacBook Air 13&#34;</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[15px] text-light-outline">location_on</span>
+                  <span>Science Library · 2nd Floor</span>
+                </p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">Turned in at the 2nd-floor circulation desk near bay B.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-surface-container flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline tabular-nums">CC-4092 · 2h ago</span>
+              <a href="../item-details/ItemDetails.html" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">View Details</a>
+            </footer>
+          </article>
+
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1vgsE_eIEsauHWa3XY0RhbuLk3-G2Z51wNIRbnWxWKkurv5p-A1no_hXeLqZBQPULJinGPtT6wqX2DhCmD0-BtU3Ns77o-f0WB-eltQ6-YDY53wfMFfcnnbdr1a3bQNn83haiPgtYfOsDQbDJkSqI_xmFctPwNSMQoPShn08AqBh084oTxu6Qc6g4oNOf5LgEF1wDX1E1yJ-Q-gVOVSXY7dZMl2TETlkBpwKBPR5-bQhzV7op7KJr1g" alt="Navy blue Hydro Flask water bottle" class="w-full h-44 object-cover rounded-md" data-stitch-original-src="78f3005d5be52c9f===../../images/item_hydroflask.jpg">
+                <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm shadow-sm">Lost</span>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-secondary">Water Bottles</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Navy Hydro Flask 32oz</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[15px] text-light-outline">location_on</span>
+                  <span>Recreation Center · Court 2</span>
+                </p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">Matte navy bottle with a robotics club sticker near the base.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-surface-container flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline tabular-nums">CC-4088 · 5h ago</span>
+              <a href="../item-details/ItemDetails.html" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">View Details</a>
+            </footer>
+          </article>
+
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_BT-zI8VA2sGmbpNtGpwpJPqlQ3zLLYRk8SXKQO-da6ZT60dirR56-FZAVXEjYFn6S8QdbWjy5QOk-rOgUASaDuAl0Owf0zTg3HkcO6wIHFfo9UtmyB9qoCIkkPRVIanrnp1f3tt7YWRo1EbMHz1b36lwaCQgMsjDH4o5rZEZcDsJjNLrtincVFOq1AJ4Zq5ao6hN1eZZewsB2B-HE1qQN28bO_yoCHWgdYbrPC0S8vtkbzVDq-tgWuw" alt="Dorm keys on a sky blue campus lanyard" class="w-full h-44 object-cover rounded-md" data-stitch-original-src="44d8e732b658bf02===../../images/item_keys_lanyard.jpg">
+                <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shadow-sm">Found</span>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-secondary">Keys &amp; Campus IDs</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Dorm Keys &amp; Sky Lanyard</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[15px] text-light-outline">location_on</span>
+                  <span>Student Union · West Entrance</span>
+                </p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">Two brass keys and a badge holder held at Student Union Desk.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-surface-container flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline tabular-nums">CC-4081 · Yesterday</span>
+              <a href="../item-details/ItemDetails.html" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">View Details</a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin py-section">
+      <div class="flex flex-col gap-gutter-sm max-w-2xl mb-gutter-xl">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Platform Features</span>
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">Designed for campus trust and speed</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+          <span class="w-10 h-10 rounded-md bg-light-tertiary-container text-light-secondary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">shield</span>
+          </span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Verified .edu Access</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Only enrolled students and campus staff can view contact details and submit claims.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+          <span class="w-10 h-10 rounded-md bg-light-tertiary-container text-light-secondary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">location_on</span>
+          </span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Building-Level Filters</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Pinpoint reports across libraries, dorms, dining halls, and lecture buildings.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+          <span class="w-10 h-10 rounded-md bg-light-tertiary-container text-light-secondary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">notifications_active</span>
+          </span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Instant Match Alerts</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Get notified the moment a matching found item is logged near your last seen spot.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+          <span class="w-10 h-10 rounded-md bg-light-tertiary-container text-light-secondary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">fact_check</span>
+          </span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Claim Verification</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Confirm ownership with private proof questions before scheduling a desk handoff.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-light-primary text-light-on-primary">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin py-section grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+      <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-md bg-light-secondary text-light-on-secondary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]">travel_explore</span>
+          </span>
+          <span class="font-headline text-title-lg">CampusConnect</span>
+        </div>
+        <p class="font-body text-body-md text-light-on-primary-container max-w-md">
+          Smart Lost &amp; Found Portal connecting students, campus desks, and security to return missing belongings faster.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 class="font-label text-label-lg">Quick Links</h3>
+        <a href="../search-items/SearchItems.html" class="font-body text-body-md text-light-on-primary-container hover:text-light-on-primary">Search Items</a>
+        <a href="../report-lost/ReportLost.html" class="font-body text-body-md text-light-on-primary-container hover:text-light-on-primary">Report Lost</a>
+        <a href="../report-found/ReportFound.html" class="font-body text-body-md text-light-on-primary-container hover:text-light-on-primary">Report Found</a>
+        <a href="../student-dashboard/StudentDashboard.html" class="font-body text-body-md text-light-on-primary-container hover:text-light-on-primary">Student Dashboard</a>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 class="font-label text-label-lg">Drop-off Desks</h3>
+        <p class="font-body text-body-md text-light-on-primary-container">Student Union · Main Lobby</p>
+        <p class="font-body text-body-md text-light-on-primary-container">Science Library · 1st Floor</p>
+        <p class="font-body text-body-md text-light-on-primary-container">Campus Safety · North Gate</p>
+      </div>
+    </div>
+    <div class="border-t border-light-primary-container">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <p class="font-body text-body-sm text-light-on-primary-container">© 2026 CampusConnect University Portal. All rights reserved.</p>
+        <p class="font-body text-body-sm text-light-on-primary-container">Need urgent help? Call Campus Safety (ext. 4400)</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    }
+  </script>
+
+
+</body></html>

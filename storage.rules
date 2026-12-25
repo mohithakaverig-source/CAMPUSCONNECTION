@@ -1,0 +1,51 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Global default-deny safety net (never allow open read/write)
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isVerifiedOwner(userId) {
+      return request.auth != null
+        && request.auth.uid == userId
+        && request.auth.token.email_verified == true;
+    }
+
+    function isAllowedImageFile(fileName) {
+      return fileName.size() >= 1
+        && fileName.size() <= 100
+        && fileName.matches('^[0-9]+_[a-zA-Z0-9._-]+\\.(jpg|jpeg|png|webp|gif|JPG|JPEG|PNG|WEBP|GIF)$');
+    }
+
+    function isAllowedImageMetadata() {
+      return request.resource.size > 0
+        && request.resource.size <= 4 * 1024 * 1024
+        && request.resource.contentType in [
+          'image/jpeg',
+          'image/png',
+          'image/webp',
+          'image/gif'
+        ];
+    }
+
+    // Item photos stored strictly under items/{userId}/{timestamp}_{filename}.{ext}
+    match /items/{userId}/{fileName} {
+      // Allow fetching individual item images by path/URL, but block folder listing
+      allow get: if true;
+      allow list: if false;
+
+      // Only the verified owner can upload new images (<= 4 MB, strict image MIME & extension)
+      allow create: if isVerifiedOwner(userId)
+        && isAllowedImageFile(fileName)
+        && isAllowedImageMetadata();
+
+      // Uploaded photos are immutable (prevents overwriting an existing listing's image)
+      allow update: if false;
+
+      // Only the verified owner can delete their own uploaded images
+      allow delete: if isVerifiedOwner(userId);
+    }
+  }
+}

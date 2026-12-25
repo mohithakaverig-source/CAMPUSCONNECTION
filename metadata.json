@@ -1,0 +1,6 @@
+{
+  "name": "CampusConnect",
+  "description": "Smart university lost and found portal to report missing belongings, log found items on campus, search with building-level filters, and verify ownership safely.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
